@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f4">
+  <title>Pennywise — Personal expense tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Pennywise home"><span class="brand-mark">p</span><span>Pennywise</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-item" href="#transactions"><span class="nav-icon">↕</span> Transactions</a>
+        <a class="nav-item" href="#monthly"><span class="nav-icon">▥</span> Monthly report</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="tip-icon">✦</div><strong>A little goes a long way.</strong><p>Small steps today make a big difference tomorrow.</p><span class="tip-tag">YOUR MONEY, MINDFULLY</span></div>
+      <div class="profile"><div class="avatar">Y</div><div><strong>Your wallet</strong><small>Personal account</small></div><span class="dots">···</span></div>
+    </aside>
+    <main class="main-content" id="overview">
+      <header class="topbar"><div><span class="eyebrow">YOUR FINANCES, AT A GLANCE</span><h1>Good things add up<span class="period">.</span></h1><p class="subtitle">A clearer picture of where your money goes.</p></div><div class="top-actions"><label class="month-picker"><span>◷</span><input id="monthFilter" type="month" aria-label="Select month"></label><button class="primary-button" id="openAdd"><span>＋</span> Add expense</button></div></header>
+      <section class="stats-grid" aria-label="Spending summary">
+        <article class="stat-card total-card"><div class="stat-head"><span>Total spending</span><span class="stat-icon green">↗</span></div><strong id="totalAmount">₹0</strong><div class="stat-foot"><span class="dot green-dot"></span><span id="totalCaption">Across all expenses</span></div></article>
+        <article class="stat-card"><div class="stat-head"><span>This month</span><span class="stat-icon lilac">▦</span></div><strong id="monthAmount">₹0</strong><div class="stat-foot"><span class="trend-pill" id="monthCount">0 items</span><span>in selected month</span></div></article>
+        <article class="stat-card"><div class="stat-head"><span>Daily average</span><span class="stat-icon amber">◷</span></div><strong id="dailyAverage">₹0</strong><div class="stat-foot"><span>Based on selected month</span></div></article>
+      </section>
+      <section class="content-grid">
+        <article class="panel chart-panel" id="monthly"><div class="panel-heading"><div><span class="eyebrow">YOUR SPENDING RHYTHM</span><h2>Monthly overview</h2></div><span class="chart-legend"><i></i> Spending</span></div><div class="chart-total"><strong id="chartAmount">₹0</strong><span id="chartMonth">Selected month</span></div><div class="chart-wrap"><div class="y-axis" id="yAxis"></div><div class="chart" id="chart" role="img" aria-label="Daily spending for selected month"></div></div><div class="chart-x-labels" id="xLabels"></div></article>
+        <article class="panel category-panel"><div class="panel-heading"><div><span class="eyebrow">THE BIG PICTURE</span><h2>By category</h2></div><span class="circle-icon">⌁</span></div><div class="category-list" id="categoryList"></div><div class="category-empty" id="categoryEmpty"><span>◌</span><strong>Your categories will show up here</strong><p>Add an expense to see where your money goes.</p></div></article>
+      </section>
+      <section class="panel transactions-panel" id="transactions"><div class="panel-heading transaction-heading"><div><span class="eyebrow">THE LATEST</span><h2>Recent expenses</h2></div><div class="filters"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search expenses" aria-label="Search expenses"></label><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Food & dining</option><option>Transport</option><option>Shopping</option><option>Bills & utilities</option><option>Health</option><option>Entertainment</option><option>Other</option></select></div></div><div class="table-scroll"><table><thead><tr><th>EXPENSE</th><th>CATEGORY</th><th>DATE</th><th class="amount-cell">AMOUNT</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div><div id="emptyState" class="empty-state"><div class="empty-illustration">✳</div><strong>No expenses yet</strong><p>Add your first expense to start seeing your spending clearly.</p><button class="text-button" id="emptyAdd">＋ Add your first expense</button></div><div class="table-footer"><span id="resultCount"></span><span>Stored privately on this device</span></div></section>
+      <footer class="footer"><span>Made for a little more peace of mind <span class="heart">♥</span></span><span>YOUR MONEY, YOUR STORY</span></footer>
+    </main>
+  </div>
+  <dialog id="expenseDialog"><form id="expenseForm"><div class="dialog-header"><div><span class="eyebrow">KEEP TRACK, FEEL IN CONTROL</span><h2>Add an expense</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Close">×</button></div><label class="field-label" for="expenseName">What did you spend on?</label><input class="form-control" id="expenseName" name="name" placeholder="e.g. Weekend groceries" maxlength="60" required><div class="form-row"><div><label class="field-label" for="expenseAmount">Amount</label><div class="amount-input"><span>₹</span><input class="form-control" id="expenseAmount" name="amount" type="number" min="0.01" max="99999999" step="0.01" placeholder="0.00" required></div></div><div><label class="field-label" for="expenseDate">Date</label><input class="form-control" id="expenseDate" name="date" type="date" required></div></div><label class="field-label" for="expenseCategory">Category</label><select class="form-control" id="expenseCategory" name="category" required><option value="Food & dining">🍽 &nbsp; Food & dining</option><option value="Transport">🚗 &nbsp; Transport</option><option value="Shopping">🛍 &nbsp; Shopping</option><option value="Bills & utilities">⌂ &nbsp; Bills & utilities</option><option value="Health">✚ &nbsp; Health</option><option value="Entertainment">♫ &nbsp; Entertainment</option><option value="Other">✦ &nbsp; Other</option></select><label class="field-label" for="expenseNote">Note <span class="optional">OPTIONAL</span></label><input class="form-control" id="expenseNote" name="note" placeholder="Add a little context" maxlength="100"><div class="dialog-actions"><button type="button" class="secondary-button" id="cancelDialog">Cancel</button><button class="primary-button" type="submit">Save expense <span>→</span></button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
